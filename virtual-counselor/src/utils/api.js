@@ -97,6 +97,11 @@ export default {
   fetchTerms,
 };
 
+// Public runtime settings, such as the contact form's Web3Forms access key
+export async function fetchSiteConfig() {
+  return fetchJSON('/api/site-config');
+}
+
 export const getLLMAdvice = async (question, studentContext) => {
   // Client-side guardrail: Strip HTML before sending
   const cleanQuestion = question.replace(/<\/?[^>]+(>|$)/g, "");

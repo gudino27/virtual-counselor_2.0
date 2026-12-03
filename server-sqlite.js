@@ -764,6 +764,12 @@ app.get('/health', async (req, res) => {
   }
 });
 
+// Public settings the static frontend reads at runtime. The Web3Forms access
+// key is public by design: the browser sends it with every contact form post.
+app.get('/api/site-config', (req, res) => {
+  res.json({ web3formsAccessKey: process.env.WEB3FORM || '' });
+});
+
 // Get statistics
 app.get('/api/stats', async (req, res) => {
   try {

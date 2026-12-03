@@ -1,6 +1,7 @@
 import React, { useState, Suspense, lazy, useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget'; // <-- Import the ChatWidget
 import { saveTheme, loadTheme } from './utils/storage';
 import './index.css';
@@ -62,13 +63,15 @@ function App() {
       
       <Navbar activeTab={activeTab} setActiveTab={setActiveTab} theme={theme} toggleTheme={toggleTheme} />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8 safe-area-pb">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
         <Suspense fallback={<LoadingSpinner />}>
           {activeTab === 'planner' && <DegreePlanner />}
           {activeTab === 'search' && <CoursePlanner />}
           {activeTab === 'chat' && <ChatPage />}      {/* Chat Page addition */}
         </Suspense>
       </main>
+
+      <Footer />
 
       {/* Mount ChatWidget at the root level so it persists across tab changes & hide floating widget if already on full screen chat */}      
       {activeTab !== 'chat' && <ChatWidget />}
